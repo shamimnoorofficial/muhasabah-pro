@@ -54,6 +54,7 @@
 <link rel="modulepreload" href="/assets/app.js" fetchpriority="high">
  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Amiri:wght@400;700&amp;display=swap" media="print" onload="this.media='all'">
  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Amiri:wght@400;700&amp;display=swap"></noscript>
+ <script>(function(){var m=/^\/(developer|about)(\.html)?\/?$/.test(location.pathname)||/^\/legal\//.test(location.pathname);if(!m||!navigator.serviceWorker)return;var k="mhs-page-retry:"+location.pathname,n=+(sessionStorage.getItem(k)||0);if(n>1)return;sessionStorage.setItem(k,n+1);var go=function(){location.reload()};navigator.serviceWorker.getRegistration().then(function(r){if(!r)return go();if(n>0)return r.unregister().then(go);return r.update().then(function(){setTimeout(go,1500)},go)}).catch(go)})();</script>
  <script>window.__mhsBIP=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__mhsBIP=e;try{document.dispatchEvent(new Event("mhs:bip"))}catch(_){}});</script>
  <script src="/pwa/bn.js" defer></script>
  <script src="/pwa/i18n.js" defer></script>
