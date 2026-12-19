@@ -1,4 +1,4 @@
-/* Muhasabah Pro membership (Netlify Identity accounts + Lemon Squeezy or Stripe payments).
+/* Muhasabah Plus membership (Netlify Identity accounts + Lemon Squeezy or Stripe payments).
  *
  * Gateway: Lemon Squeezy is used when its variables are set (see lib/lemonsqueezy.ts),
  * otherwise Stripe. Plans bought through either gateway keep working if the other is enabled later.
@@ -77,7 +77,7 @@ async function stripe(path: string, params?: Params, opts: { method?: string; id
 const priceCache: Record<string, string> = {};
 async function price(kind: 'monthly' | 'lifetime') {
   if (priceCache[kind]) return priceCache[kind];
-  const lookup = `muhasabah_pro_${kind}_usd`;
+  const lookup = `muhasabah_plus_${kind}_usd`;
   const found = await stripe(`prices?lookup_keys[]=${lookup}&active=true&limit=1`);
   let id = found?.data?.[0]?.id;
   if (!id) {
@@ -85,7 +85,7 @@ async function price(kind: 'monthly' | 'lifetime') {
       currency: 'usd',
       unit_amount: kind === 'monthly' ? MONTHLY_CENTS : LIFETIME_CENTS,
       lookup_key: lookup,
-      'product_data[name]': kind === 'monthly' ? 'Muhasabah Pro — Monthly' : 'Muhasabah Pro — Lifetime',
+      'product_data[name]': kind === 'monthly' ? 'Muhasabah Plus — Monthly' : 'Muhasabah Plus — Lifetime',
       ...(kind === 'monthly' ? { 'recurring[interval]': 'month' } : {}),
     }, { idempotency: `price-${lookup}` });
     id = created.id;
@@ -109,7 +109,7 @@ async function update(userId: string, set: Partial<Member>) {
 
 async function customerFor(m: Member) {
   if (m.stripeCustomerId) return m.stripeCustomerId;
-  const c = await stripe('customers', { email: m.email, 'metadata[user_id]': m.userId, 'metadata[source]': 'muhasabah-pro' }, { idempotency: `customer-${m.userId}` });
+  const c = await stripe('customers', { email: m.email, 'metadata[user_id]': m.userId, 'metadata[source]': 'muhasabah-plus' }, { idempotency: `customer-${m.userId}` });
   await update(m.userId, { stripeCustomerId: c.id });
   m.stripeCustomerId = c.id;
   return c.id as string;
@@ -321,7 +321,7 @@ export default async (req: Request) => {
           'payment_settings[save_default_payment_method]': 'on_subscription',
           'payment_settings[payment_method_types][0]': 'card',
           'expand[0]': 'latest_invoice.payment_intent',
-          description: wantLifetime ? 'Muhasabah Pro — Lifetime + Monthly' : 'Muhasabah Pro — Monthly',
+          description: wantLifetime ? 'Muhasabah Plus — Lifetime + Monthly' : 'Muhasabah Plus — Monthly',
           'metadata[user_id]': m.userId,
           'metadata[lifetime]': wantLifetime ? '1' : '0',
           'metadata[auto_renew]': autoRenew ? '1' : '0',
@@ -341,8 +341,8 @@ export default async (req: Request) => {
         customer,
         'payment_method_types[0]': 'card',
         setup_future_usage: saveCard ? 'off_session' : undefined,
-        description: 'Muhasabah Pro — Lifetime',
-        statement_descriptor_suffix: 'MUHASABAH PRO',
+        description: 'Muhasabah Plus — Lifetime',
+        statement_descriptor_suffix: 'MUHASABAH PLUS',
         receipt_email: m.email || undefined,
         'metadata[user_id]': m.userId,
         'metadata[plan]': 'lifetime',

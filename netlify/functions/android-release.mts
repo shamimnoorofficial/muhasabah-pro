@@ -13,7 +13,7 @@ import { getStore } from '@netlify/blobs';
 import { createHash, timingSafeEqual } from 'node:crypto';
 
 const FILES: Record<string, { key: string; name: string; type: string }> = {
-  aab: { key: 'app-release-bundle.aab', name: 'muhasabah-pro.aab', type: 'application/octet-stream' },
+  aab: { key: 'app-release-bundle.aab', name: 'muhasabah-plus.aab', type: 'application/octet-stream' },
   keystore: { key: 'android.keystore', name: 'muhasabah-upload.keystore', type: 'application/octet-stream' },
 };
 
@@ -41,7 +41,7 @@ ${message ? `<p class="err">${message}</p>` : ''}
 <option value="keystore">Upload signing key (.keystore) — keep a private backup</option>
 </select><input type="password" name="password" placeholder="Password" required autocomplete="current-password">
 <button type="submit">Download</button></form>
-<p><small>Package: com.shamimnoor.muhasabahpro · Key alias: muhasabah · The keystore and key use the same password.</small></p>
+<p><small>Package: com.shamimnoor.muhasabahplus · Key alias: muhasabah · The keystore and key use the same password.</small></p>
 </body></html>`;
   return new Response(html, { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
 }

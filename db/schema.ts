@@ -14,7 +14,7 @@ export const appPreferences = pgTable('app_preferences', {
   journalSettings: jsonb('journal_settings'),
 });
 
-/* Muhasabah Pro: one row per signed-in account (Netlify Identity user id). */
+/* Muhasabah Plus: one row per signed-in account (Netlify Identity user id). */
 export const proMembers = pgTable('pro_members', {
   userId: text('user_id').primaryKey(),
   email: text('email').notNull().default(''),

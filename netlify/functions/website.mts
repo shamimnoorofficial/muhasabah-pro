@@ -21,7 +21,7 @@ export async function isUp(url: string, timeoutMs = TIMEOUT_MS): Promise<boolean
       method: 'GET',
       redirect: 'follow',
       signal: AbortSignal.timeout(timeoutMs),
-      headers: { 'User-Agent': 'muhasabah-pro-link-check' },
+      headers: { 'User-Agent': 'muhasabah-plus-link-check' },
     });
     res.body?.cancel().catch(() => {});
     return res.status < 500;

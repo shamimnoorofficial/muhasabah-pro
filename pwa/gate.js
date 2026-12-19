@@ -5,7 +5,7 @@
  *                 auto-sync (incl. notes & ledgers), CSV exports and advanced analytics
  *   Cloud Monthly subscription: encrypted copy on the Muhasabah server, sign in on any device
  *
- * Checkout is delegated to `window.MuhasabahPro.open()` (pro.js), which talks to /api/pro.
+ * Checkout is delegated to `window.MuhasabahPlus.open()` (pro.js), which talks to /api/pro.
  * The payment processor (Lemon Squeezy, Stripe…) is chosen server-side from environment
  * variables, so connecting a gateway never requires changes here.
  *
@@ -62,7 +62,7 @@
     }
   });
 
-  function state() { try { return window.MuhasabahPro && window.MuhasabahPro.state && window.MuhasabahPro.state(); } catch (e) { return null; } }
+  function state() { try { return window.MuhasabahPlus && window.MuhasabahPlus.state && window.MuhasabahPlus.state(); } catch (e) { return null; } }
   function member() { var s = state(); return s && s.member || null; }
   function cachedPro() { try { return localStorage.getItem("mhs:pro") === "1"; } catch (e) { return false; } }
   function tier() {
@@ -84,7 +84,7 @@
   }
 
   function checkout(plan) {
-    if (window.MuhasabahPro && window.MuhasabahPro.open) return window.MuhasabahPro.open(plan === "member" ? "member" : undefined);
+    if (window.MuhasabahPlus && window.MuhasabahPlus.open) return window.MuhasabahPlus.open(plan === "member" ? "member" : undefined);
     X.toast(t("unavailable"));
   }
 
