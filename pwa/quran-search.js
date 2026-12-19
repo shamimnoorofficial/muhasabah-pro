@@ -82,6 +82,12 @@
   }
   function downloadAll(btn, status) {
     if (busy) return; busy = true; btn.disabled = true;
+    if (window.MHSOffline) {
+      status.textContent = t("downloading", { n: X.num(0) });
+      window.MHSOffline.persist();
+      window.MHSOffline.quran().then(function () { mem = {}; busy = false; status.textContent = t("done"); btn.remove(); X.toast(t("done")); if (sh && sh.dialog.open) render(); }, function () { busy = false; btn.disabled = false; status.textContent = t("failed"); });
+      return;
+    }
     var n = 0;
     (function next(i) {
       if (i > 114) { busy = false; status.textContent = t("done"); btn.remove(); X.toast(t("done")); return; }

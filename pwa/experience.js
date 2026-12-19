@@ -311,6 +311,7 @@
 
   function applyReader(d,p){var b=d.querySelector('.mhs-mini-body');if(!b)return;b.style.fontSize=p.size+'px';b.style.setProperty('--mhs-ar-scale',p.size/20);b.style.setProperty('--mhs-tx-scale',p.size/20);b.style.setProperty('--mhs-q-size',p.size/16+'rem');var fam=d.id==='mhs-quran'?quranFont(p):p.arabic==='serif'?'serif':"'"+p.arabic+"'";ensureWebFont(p.arabic);b.style.setProperty('--reader-arabic',fam);b.style.setProperty('--mhs-arabic',fam.replace(/'/g,'')+', Amiri, serif');d.classList.toggle('mhs-mushaf',!!p.mushaf);}
   async function download(dialog){
+    if(window.MHSOffline){window.MHSOffline.open(dialog.id);return;}
     var sh=X.sheet({id:'mhs-offline-download',title:tr('Offline library','অফলাইন লাইব্রেরি','مكتبة دون اتصال')});
     var status=X.el('p',{role:'status',text:tr('Choose a download. Keep this window open. Audio is streamed separately.','ডাউনলোড বেছে নিন। উইন্ডো খোলা রাখুন। অডিও আলাদাভাবে অনলাইনে চলে।','اختر تنزيلاً وأبق النافذة مفتوحة. الصوت يحتاج اتصالاً.')});sh.body.appendChild(status);
     var stop=false;sh.dialog.addEventListener('close',function(){stop=true;});

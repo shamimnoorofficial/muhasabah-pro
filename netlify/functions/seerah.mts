@@ -6,6 +6,8 @@
  * GET  /api/seerah?view=page&page=N&lang → one page; translations come from the shared cache only
  * GET  /api/seerah?view=toc&lang=xx      → chapter titles in a language (translated once, cached)
  * GET  /api/seerah?view=featured&lang=xx → a few ready pages in that language, for the Home feed
+ * GET  /api/seerah?view=bundle&lang=xx&from=N → up to 100 already-translated pages at once, so a
+ *                                          whole translation downloads in a few requests
  * POST /api/seerah {page, lang}          → translate one page (cached for every reader afterwards) */
 import Anthropic from '@anthropic-ai/sdk';
 import { getStore } from '@netlify/blobs';
@@ -19,6 +21,7 @@ const headers = { 'Cache-Control': 'public, max-age=3600', 'X-Content-Type-Optio
 const fail = (error: string, status: number) => Response.json({ error }, { status, headers: { 'Cache-Control': 'no-store' } });
 const RTL = new Set(['ar', 'he', 'fa', 'ur', 'ps', 'sd', 'ug', 'dv', 'ckb', 'yi']);
 let memo: Edition | null = null;
+const BUNDLE = 100;
 
 async function source(): Promise<Edition> {
   if (memo) return memo;
@@ -170,6 +173,19 @@ export default async (req: Request) => {
       if (view === 'meta') { const { pages, ...meta } = edition; return Response.json({ ...meta, count: pages.length }, { headers }); }
       if (view === 'toc') return Response.json({ lang, titles: await contents(lang, edition) }, { headers });
       if (view === 'featured') return Response.json({ lang, items: await featured(lang, edition) }, { headers: { 'Cache-Control': 'public, max-age=300' } });
+      if (view === 'bundle') {
+        const from = Number(url.searchParams.get('from') || 0), total = edition.pages.length;
+        if (!Number.isSafeInteger(from) || from < 0 || from >= total) return fail('invalid_page', 400);
+        const to = Math.min(total, from + BUNDLE);
+        const range = Array.from({ length: to - from }, (_, i) => from + i);
+        const found = lang === 'en'
+          ? range.map(page => ({ text: edition.pages[page], lang, page, machineTranslated: false }))
+          : (await Promise.all(range.map(async page => {
+              const saved = await cache().get(pageKey(lang, page), { type: 'json' });
+              return usable(saved, lang, page) ? saved : null;
+            }))).filter(Boolean);
+        return Response.json({ lang, from, next: to < total ? to : null, total, pages: found }, { headers: { 'Cache-Control': 'public, max-age=300' } });
+      }
       if (view === 'page') {
         const page = Number(url.searchParams.get('page'));
         if (!Number.isSafeInteger(page) || page < 0 || page >= edition.pages.length) return fail('invalid_page', 400);
