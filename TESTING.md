@@ -16,6 +16,13 @@ npx playwright install chromium
 netlify dev --port 8889
 ```
 
+The local development database starts empty. While `netlify dev` is running, apply the
+migrations once, or the journal, preferences and settings endpoints answer with 503:
+
+```sh
+env -u NETLIFY_DB_URL netlify db migrations apply
+```
+
 In another terminal, run `npm run test:ui`, or run `npm run check` to include the
 unit tests and TypeScript checks. Browser tests cover mobile and desktop flows
 and use stubbed services where appropriate; they do not verify live payment

@@ -47,7 +47,7 @@ const BASE = process.env.BASE || 'http://localhost:8889';
   // Phase 1 — share service: footer + UTM on every share
   const txt = await p.evaluate(() => window.MHSShare.text({ medium: 'hadith', ar: 'إنما الأعمال بالنيات', text: 'Actions are by intentions.', src: 'Bukhari 1' }));
   assert.match(txt, /https:\/\/muhasabah-pro\.netlify\.app\/\?utm_source=app_share&utm_medium=hadith$/);
-  assert.match(txt, /— Muhasabah-Pro/);
+  assert.match(txt, /— Muhasabah: Islamic Lifestyle/);
   assert.equal(await p.evaluate(() => window.MHSShare.medium('bogus')), 'app');
   assert.ok(await p.evaluate(() => window.MHSShare.card({ medium: 'quran', ar: 'إِنَّ مَعَ الْعُسْرِ يُسْرًا', text: 'With hardship comes ease.', src: 'Quran 94:6' }).then(b => b.size > 20000)), 'image card');
   // legacy helper routed through the service
@@ -122,11 +122,11 @@ const BASE = process.env.BASE || 'http://localhost:8889';
   assert.match(await p.locator('dialog[open] .mhs-saved-pill').innerText(), /✓ \d/);
   await p.keyboard.press('Escape');
 
-  // Phase 11 — first launch picks device language + theme
+  // Phase 11 — first launch picks the device language; the theme stays dark until the user picks one
   const fl = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block', locale: 'bn-BD', colorScheme: 'light' });
   await fl.route('**/.netlify/functions/**', r => r.fulfill({ json: null }));
   const f = await fl.newPage(); await f.goto(BASE + '/'); await f.locator('#mhs-startup').waitFor({ state: 'detached' }); await f.waitForTimeout(800);
-  assert.equal(await f.locator('html').getAttribute('lang'), 'bn'); assert.equal(await f.locator('html').getAttribute('data-theme'), 'light');
+  assert.equal(await f.locator('html').getAttribute('lang'), 'bn'); assert.equal(await f.locator('html').getAttribute('data-theme'), 'dark');
   await fl.close();
 
   assert.equal(errs.length, 0, errs.join('\n'));
