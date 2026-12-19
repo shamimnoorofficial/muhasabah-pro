@@ -15,7 +15,7 @@
     host.replaceChildren(X.el("footer", { class: "mhs-foot", dir: X.lang() === "ar" ? "rtl" : "ltr" }, [
       X.el("div", { class: "mhs-foot-row" }, [
         X.el("span", { class: "mhs-foot-copy", text: "© " + X.num(y, { useGrouping: false }) + " Muhasabah: Islamic Lifestyle. " + t("rights") }),
-        X.el("a", { class: "mhs-foot-dev", href: "https://shamimnoor.dev", target: "_blank", rel: "noopener noreferrer", "aria-label": t("gh"), title: "shamimnoor.dev" }, [
+        X.el("a", { class: "mhs-foot-dev", href: "https://shamimnoor.netlify.app", target: "_blank", rel: "noopener noreferrer", "aria-label": t("gh"), title: "shamimnoor.netlify.app" }, [
           X.el("span", { class: "gh", html: GH }),
           X.el("span", { class: "by", text: t("dev") }),
           X.el("b", { text: "Shamim Noor" }),
