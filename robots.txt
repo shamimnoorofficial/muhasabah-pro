@@ -16,4 +16,4 @@ Disallow: /netlify/
 Disallow: /node_modules/
 Disallow: /android/
 
-Sitemap: https://muhasabah-pro.netlify.app/sitemap.xml
+Sitemap: https://muhasabah-plus.app/sitemap.xml
