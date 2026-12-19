@@ -10,7 +10,7 @@
  * re-signed by Google, so the "App signing key certificate" SHA-256 must be listed here.
  *
  * Configure with environment variables (no code change needed, just a redeploy):
- *   TWA_PACKAGE_NAME         Android package id(s), defaults to "com.shamimnoor.muhasabahpro".
+ *   TWA_PACKAGE_NAME         Android package id(s), defaults to "com.shamimnoor.muhasabahplus".
  *                            Several ids may be listed (commas or spaces), e.g. when a PWABuilder
  *                            build uses a different package id.
  *   TWA_SHA256_FINGERPRINTS  One or more SHA-256 signing-certificate fingerprints,
@@ -25,7 +25,7 @@
  */
 import type { Config } from '@netlify/functions';
 
-const DEFAULT_PACKAGE = 'com.shamimnoor.muhasabahpro';
+const DEFAULT_PACKAGE = 'com.shamimnoor.muhasabahplus';
 // SHA-256 of the upload key that signed the first .aab (download at /android-release).
 // Always included; TWA_SHA256_FINGERPRINTS adds more (e.g. the Play App Signing key).
 export const UPLOAD_KEY_FINGERPRINT =

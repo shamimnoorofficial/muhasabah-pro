@@ -14,7 +14,7 @@
     en: { eyebrow: "360° Muhasabah", title: "Life audit", sub: "Every module, one honest picture", index: "Muhasabah Index",
       nafs: "Nafs", nafsS: "Self-discipline", qalb: "Qalb", qalbS: "Heart & remembrance", ruh: "Ruh", ruhS: "Soul & worship",
       habits: "Habits", todo: "To-Do", notes: "Notes", hisab: "Ledger", zikr: "Zikr", quran: "Quran", amol: "Amol", journal: "Journal", prayer: "Prayers", essential: "Essential amol", knowledge: "Duas & Wisdom", bookmarks: "Bookmarks",
-      prayerV: "{d}/5 on time", essentialV: "{d}/{n} today", knowledgeV: "{n} read this week", bookmarksV: "{n} saved", share: "Share progress", shareTitle: "🔥 {n}-day streak on Muhasabah-Pro", shareBody: "Muhasabah Index {i}% · Nafs {nafs}% · Qalb {qalb}% · Ruh {ruh}% · {d}/{n} habits today. Alhamdulillah.",
+      prayerV: "{d}/5 on time", essentialV: "{d}/{n} today", knowledgeV: "{n} read this week", bookmarksV: "{n} saved", share: "Share progress", shareTitle: "🔥 {n}-day streak on Muhasabah-Plus", shareBody: "Muhasabah Index {i}% · Nafs {nafs}% · Qalb {qalb}% · Ruh {ruh}% · {d}/{n} habits today. Alhamdulillah.",
       done: "{d}/{n} today", open: "{n} open", notesV: "{n} notes", recv: "Due to you", net: "Net this month", zikrV: "{n} today", quranV: "{n} ayahs this week", amolV: "{d}/{n} today", journalV: "{n} days this week",
       heat: "7-day audit", heat30: "30-day audit", d7: "7 days", d30: "30 days", locked: "Pro",
       i_ruh: "Your worship is your anchor — guard the fard and add a page of Quran.", i_qalb: "Soften the heart: a few minutes of zikr and one line in your journal tonight.", i_nafs: "Discipline wins quietly — finish one to-do and check in on time.",

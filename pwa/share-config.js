@@ -5,9 +5,9 @@
   "use strict";
   if (window.MHSShareConfig) return;
   window.MHSShareConfig = {
-    brand: "Muhasabah-Pro",
+    brand: "Muhasabah-Plus",
     url: "https://muhasabah-plus.app/",
-    playUrl: "https://play.google.com/store/apps/details?id=com.shamimnoor.muhasabahpro",
+    playUrl: "https://play.google.com/store/apps/details?id=com.shamimnoor.muhasabahplus",
     utm: { source: "app_share", param: "utm_medium" },
     /* Allowed utm_medium values. Anything else falls back to "app". */
     mediums: ["quran", "hadith", "wisdom", "dua", "amol", "names", "reminder", "zikr", "streak", "journal", "seerah", "invite", "prayer", "widget", "app"],
@@ -15,7 +15,7 @@
     signature: { en: "— Muhasabah: Islamic Lifestyle", bn: "— মুহাসাবা: ইসলামিক লাইফস্টাইল", ar: "— محاسبة برو" },
     /* Invite / promo copy used by the 3-day engagement prompt and "Invite a friend". */
     invite: {
-      en: "I use Muhasabah-Pro for prayer times, Quran, Hadith, daily amol and habit tracking — free, offline and private. Try it:",
+      en: "I use Muhasabah-Plus for prayer times, Quran, Hadith, daily amol and habit tracking — free, offline and private. Try it:",
       bn: "নামাজের সময়, কুরআন, হাদিস, দৈনন্দিন আমল ও অভ্যাস ট্র্যাকিংয়ের জন্য আমি মুহাসাবা-প্রো ব্যবহার করি — ফ্রি, অফলাইন ও ব্যক্তিগত। আপনিও দেখুন:",
       ar: "أستخدم محاسبة برو لمواقيت الصلاة والقرآن والحديث والأعمال اليومية وتتبع العادات — مجاني ويعمل دون إنترنت. جرّبه:"
     },

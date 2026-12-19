@@ -7,7 +7,7 @@
   if (window.MHSEngage) return;
   var KEY = "mhs:engage:v1", COOLDOWN = 30 * 864e5, DELAY = 9000;
   var STR = {
-    en: { title: "Alhamdulillah — 3 days together", body: "If Muhasabah-Pro has been useful to you, please share it with your friends. May Allah arrange your life beautifully. Ameen.", share: "Share the app", rate: "Rate us on Google Play", later: "Maybe later", never: "Don't show again" },
+    en: { title: "Alhamdulillah — 3 days together", body: "If Muhasabah-Plus has been useful to you, please share it with your friends. May Allah arrange your life beautifully. Ameen.", share: "Share the app", rate: "Rate us on Google Play", later: "Maybe later", never: "Don't show again" },
     bn: { title: "আলহামদুলিল্লাহ — ৩ দিন একসাথে", body: "আপনি যদি আমাদের অ্যাপটি ব্যবহার করে সন্তুষ্ট হয়ে থাকেন, তবে দয়া করে এটি আপনার বন্ধুদের সাথে শেয়ার করুন। আল্লাহ তায়ালা যেন আপনার জীবনটাকে অনেক সুন্দরভাবে গুছিয়ে দেন। আমীন।", share: "অ্যাপটি শেয়ার করুন", rate: "Google Play-তে রেটিং দিন", later: "পরে", never: "আর দেখাবেন না" },
     ar: { title: "الحمد لله — ثلاثة أيام معاً", body: "إن كان تطبيق محاسبة برو نافعاً لك، فشاركه مع أصدقائك. جعل الله حياتك مرتّبة جميلة. آمين.", share: "شارك التطبيق", rate: "قيّمنا على Google Play", later: "لاحقاً", never: "لا تُظهر مجدداً" }
   };

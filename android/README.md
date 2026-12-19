@@ -16,7 +16,7 @@ shows Chrome's address bar at the top.
    - `TWA_SHA256_FINGERPRINTS` — one or more fingerprints, separated by commas.
    - `TWA_ASSETLINKS_JSON` — paste the whole `assetlinks.json` PWABuilder generated
      (use this if PWABuilder gave the app a different package id).
-   - `TWA_PACKAGE_NAME` — only if the package id is not `com.shamimnoor.muhasabahpro`.
+   - `TWA_PACKAGE_NAME` — only if the package id is not `com.shamimnoor.muhasabahplus`.
 4. Redeploy, open the assetlinks URL above to confirm, then clear the app's storage (or reinstall) on the phone.
 
 The upload key fingerprint is always included, so you don't need to add it.

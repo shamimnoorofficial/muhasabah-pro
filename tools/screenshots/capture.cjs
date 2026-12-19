@@ -160,7 +160,7 @@ async function compose(browser, png, { headline, sub, wide, idx, lang }) {
   .pill{position:absolute;${wide ? 'left:110px;bottom:110px' : 'left:0;right:0;bottom:22px;text-align:center'};font:500 22px Inter,"Noto Sans Bengali",sans-serif;color:#6f857a}
   </style></head><body><div class="bg"></div><div class="grid"></div>
   <div class="orb" style="width:520px;height:520px;background:${hues[0]};left:${wide ? '60%' : '-20%'};top:${wide ? '-20%' : '30%'}"></div>
-  <div class="brand"><img src="${BASE}/icons/logo.webp">Muhasabah-Pro</div>
+  <div class="brand"><img src="${BASE}/icons/logo.webp">Muhasabah-Plus</div>
   <h1>${headline.replace(/<br>(.*)$/, '<br><em>$1</em>')}</h1><p class="sub">${sub}</p>${device}
   <div class="pill">${pill}</div></body></html>`, { waitUntil: 'networkidle' });
   await loadFonts(pg);
@@ -192,7 +192,7 @@ async function featureGraphic(browser, lang) {
   .ring{position:absolute;right:120px;top:50%;width:300px;height:300px;margin-top:-150px;border-radius:50%;background:conic-gradient(#00e676 0 72%,#ffffff12 72% 100%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 26px),#000 calc(100% - 25px));mask:radial-gradient(farthest-side,transparent calc(100% - 26px),#000 calc(100% - 25px));filter:drop-shadow(0 0 30px #00e67666)}
   .ring2{right:150px;width:240px;height:240px;margin-top:-120px;background:conic-gradient(#00b8d4 0 58%,#ffffff12 58% 100%)}.ring3{right:180px;width:180px;height:180px;margin-top:-90px;background:conic-gradient(#ffd54f 0 86%,#ffffff12 86% 100%)}
   .mid{position:absolute;right:230px;top:50%;transform:translateY(-50%);width:80px;text-align:center;font:700 40px Sora,sans-serif;color:#eef6f1}</style></head><body><div class="grid"></div>
-  <div class="logo"><img src="${BASE}/icons/logo.webp">Muhasabah-Pro</div><h1>${h}</h1><p>${s}</p>
+  <div class="logo"><img src="${BASE}/icons/logo.webp">Muhasabah-Plus</div><h1>${h}</h1><p>${s}</p>
   <div class="badge"><span>🕌 ${lang === 'bn' ? 'নামাজ' : 'Prayer'}</span><span>📖 ${lang === 'bn' ? 'কুরআন' : 'Quran'}</span><span>🤲 ${lang === 'bn' ? 'দোয়া' : 'Duas'}</span><span>🔥 ${lang === 'bn' ? 'অভ্যাস' : 'Habits'}</span></div>
   <div class="ring"></div><div class="ring ring2"></div><div class="ring ring3"></div><div class="mid">72</div></body></html>`, { waitUntil: 'networkidle' });
   await loadFonts(pg);
