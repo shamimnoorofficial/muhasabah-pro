@@ -103,7 +103,7 @@ const assert = require('node:assert/strict');
   await p.locator('.mhs-ftue-habit:not(.on)').first().click(); assert.equal(await p.locator('.mhs-ftue-habit.on').count(), 7);
   await p.screenshot({ path: '/tmp/mhs-onboard.png' });
   await p.locator('.mhs-ftue-next').click(); await p.locator('.mhs-ftue-next').click();
-  await p.getByRole('button', { name: "I'll explore myself", exact: true }).click();
+  await p.getByRole('button', { name: 'Done', exact: true }).click();
   await p.waitForTimeout(1200);
   const d = await p.evaluate(() => JSON.parse(localStorage.getItem('muhasabah:data:v1')));
   assert.equal(d.habits.length, 7, 'picked habits were created');
