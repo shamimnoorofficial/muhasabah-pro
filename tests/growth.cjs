@@ -46,7 +46,7 @@ const BASE = process.env.BASE || 'http://localhost:8889';
 
   // Phase 1 — share service: footer + UTM on every share
   const txt = await p.evaluate(() => window.MHSShare.text({ medium: 'hadith', ar: 'إنما الأعمال بالنيات', text: 'Actions are by intentions.', src: 'Bukhari 1' }));
-  assert.match(txt, /https:\/\/muhasabah-pro\.netlify\.app\/\?utm_source=app_share&utm_medium=hadith$/);
+  assert.match(txt, /https:\/\/muhasabah-plus\.app\/\?utm_source=app_share&utm_medium=hadith$/);
   assert.match(txt, /— Muhasabah: Islamic Lifestyle/);
   assert.equal(await p.evaluate(() => window.MHSShare.medium('bogus')), 'app');
   assert.ok(await p.evaluate(() => window.MHSShare.card({ medium: 'quran', ar: 'إِنَّ مَعَ الْعُسْرِ يُسْرًا', text: 'With hardship comes ease.', src: 'Quran 94:6' }).then(b => b.size > 20000)), 'image card');

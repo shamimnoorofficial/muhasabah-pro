@@ -6,7 +6,7 @@
   if (window.MHSShareConfig) return;
   window.MHSShareConfig = {
     brand: "Muhasabah-Pro",
-    url: "https://muhasabah-pro.netlify.app/",
+    url: "https://muhasabah-plus.app/",
     playUrl: "https://play.google.com/store/apps/details?id=com.shamimnoor.muhasabahpro",
     utm: { source: "app_share", param: "utm_medium" },
     /* Allowed utm_medium values. Anything else falls back to "app". */
@@ -20,6 +20,6 @@
       ar: "أستخدم محاسبة برو لمواقيت الصلاة والقرآن والحديث والأعمال اليومية وتتبع العادات — مجاني ويعمل دون إنترنت. جرّبه:"
     },
     /* Watermark text on generated image cards. */
-    watermark: "muhasabah-pro.netlify.app"
+    watermark: "muhasabah-plus.app"
   };
 })();

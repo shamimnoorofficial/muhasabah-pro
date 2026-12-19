@@ -2,7 +2,7 @@
  *
  *   MHSShare.share({ medium, title, ar, text, tl, meaning, src, url })  → navigator.share / clipboard
  *   MHSShare.text(payload)        → the formatted plain text (RTL-safe, with reference + footer + UTM link)
- *   MHSShare.link(medium)         → https://muhasabah-pro.netlify.app?utm_source=app_share&utm_medium=<medium>
+ *   MHSShare.link(medium)         → https://muhasabah-plus.app?utm_source=app_share&utm_medium=<medium>
  *   MHSShare.card(payload)        → Promise<Blob> — a 1080×1350 PNG card with watermark (canvas)
  *   MHSShare.shareCard(payload)   → shares the PNG (Web Share Level 2) or downloads it
  *   MHSShare.menu(payload)        → small bottom sheet: Share text · Share image · Copy
@@ -205,7 +205,7 @@
     });
   }
   function download(blob, name) {
-    var u = URL.createObjectURL(blob), a = document.createElement("a"); a.href = u; a.download = name || "muhasabah-pro.png";
+    var u = URL.createObjectURL(blob), a = document.createElement("a"); a.href = u; a.download = name || "muhasabah-plus.png";
     document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); URL.revokeObjectURL(u); }, 1500);
   }
   function shareCard(p) {
@@ -213,7 +213,7 @@
     return card(p).then(function (blob) {
       if (!blob) throw new Error("canvas");
       var file = null;
-      try { file = new File([blob], "muhasabah-pro-" + medium(p.medium) + ".png", { type: "image/png" }); } catch (e) {}
+      try { file = new File([blob], "muhasabah-plus-" + medium(p.medium) + ".png", { type: "image/png" }); } catch (e) {}
       var s = text(p);
       if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
         return navigator.share({ files: [file], title: (p && p.title) || C.brand, text: s }).then(function () { return "shared"; }, function (e) {
@@ -221,7 +221,7 @@
           download(blob, file.name); toast(t("saved")); return "downloaded";
         });
       }
-      download(blob, "muhasabah-pro.png"); toast(t("saved"));
+      download(blob, "muhasabah-plus.png"); toast(t("saved"));
       return copy(s).then(function () { return "downloaded"; });
     }).catch(function () { return share(p); });
   }
