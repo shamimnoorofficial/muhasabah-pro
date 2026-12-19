@@ -371,3 +371,16 @@ dialog.mhs-sr .mhs-mini-tools>*{display:grid!important}
  * in Latin scripts only. */
 html:is(:lang(bn),:lang(as),:lang(hi),:lang(mr),:lang(ne),:lang(ar),:lang(fa),:lang(ur),:lang(ps),:lang(ta),:lang(te),:lang(kn),:lang(ml),:lang(gu),:lang(pa),:lang(si),:lang(th),:lang(my)) *{letter-spacing:normal!important}
 :is(.ar,[lang=ar],[dir=rtl]):not(html){letter-spacing:normal!important}
+/* Offline library (pwa/offline-pack.js) */
+.mhs-offline{display:grid;gap:.7rem}
+.mhs-offline-intro,.mhs-offline-total{margin:0;opacity:.8;font-size:.92em;line-height:1.5}
+.mhs-offline-info{margin:0;font-size:.88em;opacity:.85}
+.mhs-offline-all{width:100%;justify-content:center}
+.mhs-offline-list{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.mhs-offline-item{display:flex;align-items:center;gap:.75rem;padding:.7rem .8rem;border:1px solid hsl(var(--border));border-radius:14px}
+.mhs-offline-item.is-done{border-color:hsl(var(--primary)/.35);background:hsl(var(--primary)/.05)}
+.mhs-offline-text{flex:1;min-width:0;display:grid;gap:.15rem}
+.mhs-offline-text small{opacity:.75;line-height:1.35}
+.mhs-offline-state:empty{display:none}
+.mhs-offline-item.is-done .mhs-offline-state{color:hsl(var(--primary));opacity:1;font-weight:600}
+.mhs-offline-item .mhs-btn{flex:none}

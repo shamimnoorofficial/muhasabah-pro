@@ -78,6 +78,7 @@
     if (pages[k]) return Promise.resolve(pages[k]);
     if (inflight[k]) return inflight[k];
     inflight[k] = (async function () {
+      if (lang === 'en' && !full) { var book = await idb('seerah:' + V + ':source'); if (book && book.version === V && Array.isArray(book.pages)) { full = book; meta = meta || toMeta(book); } }
       if (lang === 'en' && full) return (pages[k] = { text: full.pages[p], lang: 'en', page: p, machineTranslated: false });
       var saved = await idb(pkey(lang, p)); if (valid(saved, lang, p)) return (pages[k] = saved);
       var r = await fetch('/api/seerah?view=page&page=' + p + '&lang=' + encodeURIComponent(lang));
@@ -374,20 +375,61 @@
       X.el('p', { class: 'mhs-mini-note', text: t('Other languages use labelled machine translation of the English edition; the original stays one tap away.', 'অন্যান্য ভাষায় ইংরেজি সংস্করণের চিহ্নিত স্বয়ংক্রিয় অনুবাদ দেখানো হয়; মূল পাঠ এক চাপে দেখা যায়।', 'تستخدم اللغات الأخرى ترجمة آلية موضحة للنسخة الإنجليزية، والأصل متاح بلمسة.') })
     );
   }
+  /* The whole book for offline reading in one go: the English edition is one request; a translation
+   * arrives in bundles of 100 ready pages from the shared cache, and only pages nobody has translated
+   * yet are translated one by one. Returns true when every page is on this device. */
+  function offlineKey(lang) { return 'seerah:' + V + ':offline:' + lang; }
+  async function downloadAll(lang, progress, stopped) {
+    lang = lang || readLang();
+    var report = function (n, total) { if (progress) try { progress(n, total); } catch (e) {} };
+    await loadFull();
+    await toc(lang).catch(function () { if (lang === 'en') throw Error('toc'); });
+    var total = full.pages.length;
+    await idbSet('seerah:' + V + ':meta', toMeta(full));
+    if (lang === 'en') { await idbSet(offlineKey('en'), { at: Date.now() }); report(total, total); return true; }
+    if (await idb(offlineKey(lang))) { report(total, total); return true; }
+    var have = {}, count = 0;
+    var saved = await Promise.all(full.pages.map(function (_, p) { return idb(pkey(lang, p)); }));
+    saved.forEach(function (d, p) { if (valid(d, lang, p)) { have[p] = 1; count++; pages[lang + ':' + p] = d; } });
+    report(count, total);
+    for (var from = 0; from !== null && from < total && count < total;) {
+      if (stopped && stopped()) return false;
+      var r = await fetch('/api/seerah?view=bundle&from=' + from + '&lang=' + encodeURIComponent(lang)).catch(function () { return null; });
+      if (!r || !r.ok) break;
+      var d = await r.json();
+      for (var i = 0; i < (d.pages || []).length; i++) {
+        var x = d.pages[i];
+        if (x && !have[x.page] && valid(x, lang, x.page)) { have[x.page] = 1; count++; pages[lang + ':' + x.page] = x; await idbSet(pkey(lang, x.page), x); }
+      }
+      report(count, total);
+      from = d.next;
+    }
+    for (var p = 0; p < total; p++) {
+      if (have[p]) continue;
+      if (stopped && stopped()) return false;
+      await passage(p, lang); have[p] = 1; count++; report(count, total);
+    }
+    await idbSet(offlineKey(lang), { at: Date.now() });
+    return true;
+  }
+  function offlineReady(lang) {
+    lang = lang || readLang();
+    return Promise.all([idb('seerah:' + V + ':source'), idb(offlineKey(lang))]).then(function (r) { return !!(r[0] && r[0].version === V && Array.isArray(r[0].pages)) && (lang === 'en' || !!r[1]); });
+  }
+
   function downloadPanel(host, status, stopped) {
     var busy = false, lang = readLang();
-    status.textContent = t('Download the book to read it offline. Translations download page by page; keep this window open.', 'অফলাইনে পড়তে বইটি ডাউনলোড করুন। অনুবাদ পৃষ্ঠা ধরে ডাউনলোড হয়; উইন্ডো খোলা রাখুন।', 'نزّل الكتاب للقراءة دون اتصال. تُنزّل الترجمة صفحة صفحة؛ أبق النافذة مفتوحة.');
-    async function run(translated) {
+    status.textContent = t('Download the whole book once to read and search it offline.', 'অফলাইনে পড়তে ও খুঁজতে পুরো বইটি একবারে ডাউনলোড করুন।', 'نزّل الكتاب كاملاً مرة واحدة للقراءة والبحث دون اتصال.');
+    async function run(l) {
       if (busy) return; busy = true;
       try {
-        await loadFull(); await toc(lang);
-        for (var i = 0; translated && i < full.pages.length; i++) { if (stopped()) return; status.textContent = t('Downloading ', 'ডাউনলোড হচ্ছে ', 'جارٍ التنزيل ') + num(i + 1) + ' / ' + num(full.pages.length); await passage(i, lang); }
-        status.textContent = t('Downloaded for offline reading on this device.', 'এই ডিভাইসে অফলাইনে পড়ার জন্য ডাউনলোড হয়েছে।', 'تم التنزيل للقراءة دون اتصال على هذا الجهاز.');
-      } catch (e) { status.textContent = t('Download paused. Check your connection or storage and retry. Completed pages are kept.', 'ডাউনলোড থেমেছে। সংযোগ বা স্টোরেজ দেখে আবার চেষ্টা করুন। সম্পন্ন পৃষ্ঠা রাখা আছে।', 'توقف التنزيل. تحقق من الاتصال أو التخزين وأعد المحاولة.'); }
+        var ok = await downloadAll(l, function (n, total) { status.textContent = t('Downloading ', 'ডাউনলোড হচ্ছে ', 'جارٍ التنزيل ') + num(n) + ' / ' + num(total); }, stopped);
+        if (ok) status.textContent = t('Downloaded for offline reading on this device.', 'এই ডিভাইসে অফলাইনে পড়ার জন্য ডাউনলোড হয়েছে।', 'تم التنزيل للقراءة دون اتصال على هذا الجهاز.');
+      } catch (e) { status.textContent = t('Download paused. Check your connection or storage and retry. Completed pages are kept.', 'ডাউনলোড থেমেছে। সংযোগ বা স্টোরেজ দেখে আবার চেষ্টা করুন। সম্পন্ন পৃষ্ঠাগুলো রাখা আছে।', 'توقف التنزيل. تحقق من الاتصال أو المساحة وأعد المحاولة. الصفحات المكتملة محفوظة.'); }
       finally { busy = false; }
     }
-    host.appendChild(X.el('button', { type: 'button', class: 'mhs-btn', text: t('Download the English book', 'ইংরেজি বই ডাউনলোড', 'تنزيل الكتاب الإنجليزي'), on: { click: function () { run(false); } } }));
-    if (lang !== 'en') host.appendChild(X.el('button', { type: 'button', class: 'mhs-btn primary', text: t('Download the ', 'ডাউনলোড: ', 'تنزيل ') + langName(lang) + t(' translation', ' অনুবাদ', ''), on: { click: function () { run(true); } } }));
+    host.appendChild(X.el('button', { type: 'button', class: 'mhs-btn', text: t('Download the English book', 'ইংরেজি বই ডাউনলোড', 'تنزيل الكتاب الإنجليزي'), on: { click: function () { run('en'); } } }));
+    if (lang !== 'en') host.appendChild(X.el('button', { type: 'button', class: 'mhs-btn primary', text: t('Download the ', 'ডাউনলোড: ', 'تنزيل ') + langName(lang) + t(' translation', ' অনুবাদ', ''), on: { click: function () { run(lang); } } }));
   }
 
   /* ---------- Home feed ---------- */
@@ -443,7 +485,7 @@
   // Legacy names used elsewhere in the app.
   function load() { return loadMeta(); }
 
-  window.MHSSeerah = { open: open, load: load, loadFull: loadFull, passage: passage, settings: settings, downloadPanel: downloadPanel, feedItems: feedItems, warm: warm, excerpt: excerpt, version: V,
+  window.MHSSeerah = { open: open, load: load, loadFull: loadFull, passage: passage, settings: settings, downloadPanel: downloadPanel, downloadAll: downloadAll, offlineReady: offlineReady, readLang: readLang, langName: langName, feedItems: feedItems, warm: warm, excerpt: excerpt, version: V,
     posts: function () { return feedItems(appLang()); }, localize: function () { return Promise.reject(Error('retired')); } };
   X.action({ k: 'seerah', c: 'linear-gradient(140deg,#986e39,#5e4931)', icon: 'M19 17V5a2 2 0 0 0-2-2H4|M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3|M10 8h6|M10 12h6', label: title, sub: function () { return t('The Sealed Nectar · contents, search & bookmarks', 'আর-রাহীকুল মাখতূম · সূচিপত্র, খোঁজা ও বুকমার্ক', 'الرحيق المختوم · فهرس وبحث وحفظ'); }, run: function () { open(); } });
 })();
